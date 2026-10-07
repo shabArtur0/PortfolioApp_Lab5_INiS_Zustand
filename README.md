@@ -1,16 +1,71 @@
-# React + Vite
+# Портфолио фриланс-разработчика
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Лабораторная работа №19 по дисциплине «Интерфейсы информационных систем».
 
-Currently, two official plugins are available:
+## Описание проекта
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Веб-приложение — портфолио фриланс-разработчика. Реализованы ключевые UI-компоненты, спроектированные в Лабораторной работе №17 (Figma), с использованием React, JSX и хука `useState`.
 
-## React Compiler
+## Стек технологий
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React 18** — функциональные компоненты, JSX
+- **Vite** — сборка и dev-сервер
+- **CSS Modules** — инкапсуляция стилей
+- **PropTypes** — валидация props
 
-## Expanding the Oxlint configuration
+## Реализованные компоненты
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+| Компонент | Props | Состояние |
+|-----------|-------|-----------|
+| `Button` | `children`, `onClick`, `variant`, `type`, `icon` | — |
+| `InputField` | `placeholder`, `onChange` | `value` (useState) |
+| `ProjectCard` | `title`, `description`, `image` | — |
+
+### Интерактивность
+
+- **`InputField`** хранит введённое значение через `useState`.
+- **`Button`** по клику выводит значение из поля ввода в консоль (`console.log`).
+- **`ProjectCard`** получает данные (заголовок, описание, изображение) через `props`.
+
+## Структура проекта
+
+src/
+├── assets/ # SVG-иконки и изображения
+├── components/
+│ ├── Button/
+│ ├── InputField/
+│ └── ProjectCard/
+├── App.jsx
+├── App.css
+├── index.css
+└── main.jsx
+
+
+## Запуск проекта
+
+### Требования
+
+- Node.js 18+ ([скачать](https://nodejs.org))
+- npm (идёт с Node.js)
+
+### Установка и запуск
+
+```bash
+# Клонировать репозиторий
+git clone https://github.com/shabArturo/Portfolio_App_Lab2_InIS.git
+cd Portfolio_App_Lab2_InIS
+
+# Установить зависимости
+npm install
+
+# Запустить сервер разработки
+npm run dev
+
+Откройте http://localhost:5173 в браузере.
+
+Проверка интерактивности
+
+Введите текст в поле «Введите ваше имя…».
+Нажмите кнопку «Отправить».
+Откройте консоль браузера (F12 → Console) — увидите введённое значение.
+
