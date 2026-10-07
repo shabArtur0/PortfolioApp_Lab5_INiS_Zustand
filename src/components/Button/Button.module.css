@@ -1,0 +1,47 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.primary {
+  background-color: #3D04EA;
+  color: #FFFFFF;
+}
+
+.primary:hover {
+  background-color: #25009E;
+}
+
+.primary:active {
+  background-color: #1F027A;
+}
+
+.secondary {
+  background-color: #FFFFFF;
+  color: #1A1A1A;
+  border: 1px solid #1A1A1A;
+}
+
+.secondary:hover {
+  background-color: #E0E0E0;
+}
+
+.secondary:active {
+  background-color: #CCCCCC;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  filter: brightness(0) invert(1);
+}

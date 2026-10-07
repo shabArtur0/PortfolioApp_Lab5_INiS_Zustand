@@ -1,0 +1,21 @@
+.input {
+  width: 100%;
+  padding: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  color: #1A1A1A;
+  background-color: #FFFFFF;
+  border: 1px solid #E0E0E0;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.input::placeholder {
+  color: #E0E0E0;
+}
+
+.input:focus {
+  border-color: #3D04EA;
+  border-width: 2px;
+}
