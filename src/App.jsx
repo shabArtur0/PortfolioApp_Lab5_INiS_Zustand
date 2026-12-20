@@ -2,6 +2,8 @@ import { useState } from 'react'
 import Button from './components/Button/Button'
 import InputField from './components/InputField/InputField'
 import ProjectCard from './components/ProjectCard/ProjectCard'
+import { Notification } from './components/Notification/Notification'
+import { useFormStore } from './store/useFormStore'
 import photoCoffee from './assets/Coffee.png'
 import photoShop from './assets/Electronika.png'
 import photoPortal from './assets/Portal.png'
@@ -10,13 +12,26 @@ import './App.css'
 function App() {
   const [inputValue, setInputValue] = useState('')
 
+  
+  const { submitForm, status } = useFormStore()
+
   const handleButtonClick = () => {
-    console.log('Значение из поля ввода:', inputValue)
+    
+    if (!inputValue.trim()) {
+      alert('Введите имя или контакт перед отправкой!')
+      return
+    }
+
+    
+    submitForm(inputValue)
   }
 
   return (
     <div className="app">
       <h1>Портфолио фриланс-разработчика</h1>
+
+      { }
+      <Notification />
 
       <section className="section">
         <h2>Связаться со мной</h2>
@@ -26,7 +41,7 @@ function App() {
             onChange={setInputValue}
           />
           <Button variant="primary" onClick={handleButtonClick}>
-            Отправить
+            {status === 'loading' ? 'Отправка...' : 'Отправить'}
           </Button>
         </div>
       </section>
